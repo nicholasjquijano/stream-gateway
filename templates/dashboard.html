@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Stream Gateway</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Stream Gateway</h1>
+            <p>Personal Live TV Management System</p>
+        </div>
+
+        <button id="auth-button" hidden >
+            Unlock Admin
+        </button>
+    </header>
+
+    <main class="container">
+
+        <section class="statistics">
+
+            <div class="stat-card">
+                <span>Total Channels</span>
+                <h2 id="total-count">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Enabled</span>
+                <h2 id="enabled-count">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Disabled</span>
+                <h2 id="disabled-count">0</h2>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Add Channel</h2>
+
+            <form id="add-channel-form">
+
+                <div class="form-group">
+                    <label for="channel-name">Channel Name</label>
+                    <input id="channel-name"
+                           type="text"
+                           placeholder="Gr8rSpy"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="channel-url">Twitch URL</label>
+                    <input id="channel-url"
+                           type="url"
+                           placeholder="https://www.twitch.tv/luisg2857"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="channel-category">Category</label>
+                    <input id="channel-category"
+                           type="text"
+                           placeholder="Gaming">
+                </div>
+
+                <button type="submit">
+                    Add Channel
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>My Channels</h2>
+
+            <div class="toolbar">
+
+                <input id="search-input"
+                       type="search"
+                       placeholder="Search channels..."
+                       aria-label="Search channels">
+
+                <select id="category-filter"
+                        aria-label="Filter by category">
+                    <option value="">All Categories</option>
+                </select>
+
+                <button id="refresh-button">
+                    Refresh
+                </button>
+
+            </div>
+
+            <div class="table-wrapper">
+                <table class="channel-table">
+
+                    <thead>
+                        <tr>
+                            <th>Channel</th>
+                            <th>Platform</th>
+                            <th>Category</th>
+                            <th>Enabled</th>
+                            <th>Live Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="channel-list">
+                        <tr>
+                            <td colspan="6">
+                                Loading channels...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Jellyfin Integration</h2>
+
+            <p>Dynamic M3U Playlist</p>
+
+            <div class="playlist-container">
+
+                <input id="playlist-url"
+                       type="text"
+                       value="http://10.0.0.237:8080/dynamic.m3u"
+                       aria-label="Dynamic playlist URL"
+                       readonly>
+
+                <button id="copy-playlist">
+                    Copy URL
+                </button>
+
+            </div>
+
+            <p class="muted">
+                Refresh Jellyfin after modifying your channels.
+            </p>
+
+        </section>
+
+        <div id="notification" role="status"
+             aria-live="polite" hidden></div>
+
+    </main>
+
+    <footer>
+        Stream Gateway | Python Scripting Final Project
+    </footer>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}">
+    </script>
+
+</body>
+</html>
